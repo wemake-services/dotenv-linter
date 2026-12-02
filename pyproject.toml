@@ -2,27 +2,18 @@
 build-backend = "poetry.core.masonry.api"
 requires = ["poetry-core>=2.0"]
 
-[tool.poetry]
+[project]
 name = "dotenv-linter"
 version = "0.9.0"
 description = "Linting dotenv files like a charm!"
-authors = [
-  "sobolevn <mail@sobolevn.me>"
-]
-license = "MIT"
-
-readme = "README.md"
-
-repository = "https://github.com/wemake-services/dotenv-linter"
-homepage = "https://dotenv-linter.readthedocs.io"
-
 keywords = [
   "dotenv",
   "linter",
   "wemake.services",
   "code quality"
 ]
-
+license = "MIT"
+requires-python = ">=3.10,<4.0"
 classifiers = [
   "Development Status :: 4 - Beta",
   "Environment :: Console",
@@ -31,42 +22,50 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Topic :: Software Development :: Quality Assurance",
 ]
+readme = "README.md"
 
-[tool.poetry.dependencies]
-python = "^3.10"
+dependencies = [
+  "click>=6,<9",
+  "click-default-group>=1.2,<2.0",
+  "attrs",
+  "typing-extensions>=4.0,<5.0",
+  "lark>=1.2,<2.0",
+]
 
-click = ">=6,<9"
-click_default_group = "^1.2"
-attrs = "*"
-typing_extensions = ">=4.0,<5.0"
-lark = "^1.2"
+[[project.authors]]
+name = "Nikita Sobolev"
+email = "mail@sobolevn.me"
 
-[tool.poetry.group.dev.dependencies]
-wemake-python-styleguide = "^1.7"
-ruff = ">=0.16,<0.18"
+[[project.maintainers]]
+name = "Khabib Shakhbanov"
+email = "kh73bb@yahoo.com"
 
-pytest = "^9.1"
-pytest-cov = "^7.1"
-pytest-randomly = ">=4.1,<6.0"
-covdefaults = "^2.3"
+[project.urls]
+repository = "https://github.com/wemake-services/dotenv-linter"
+homepage = "https://dotenv-linter.readthedocs.io"
 
-codespell = "^2.2"
+[dependency-groups]
+dev = [
+  "wemake-python-styleguide>=1.7,<2.0",
+  "ruff>=0.16,<0.18",
+  "pytest>=9.1,<10.0",
+  "pytest-cov>=7.1,<8.0",
+  "pytest-randomly>=4.1,<6.0",
+  "covdefaults>=2.3,<3.0",
+  "codespell>=2.2,<3.0",
+  "mypy>=2.3,<3.0",
+]
+docs = [
+  "sphinx>=8.1,<9.0",
+  "sphinx-autodoc-typehints>=3.0,<4.0",
+  "sphinx-click>=6.0,<7.0",
+  "tomli>=2.0,<3.0",
+  "myst-parser>=4.0,<5.0",
+  "furo>=2025.12,<2026.0",
+  "added-value>=0.24,<0.25",
+]
 
-mypy = "^2.3"
-
-[tool.poetry.group.docs]
-optional = true
-
-[tool.poetry.group.docs.dependencies]
-sphinx = "^8.1"
-sphinx-autodoc-typehints = "^3.0"
-sphinx-click = "^6.0"
-tomli = "^2.0"
-myst-parser = "^4.0"
-furo = "^2025.12"
-added-value = "^0.24"
-
-[tool.poetry.scripts]
+[project.scripts]
 dotenv-linter = "dotenv_linter.cli:cli"
 
 [tool.pytest.ini_options]

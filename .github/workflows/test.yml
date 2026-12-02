@@ -43,7 +43,7 @@ jobs:
     - name: Install dependencies
       run: |
         poetry config virtualenvs.in-project true
-        poetry install
+        poetry install --without docs
 
     - name: Run checks
       run: make test

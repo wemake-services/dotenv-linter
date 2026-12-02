@@ -17,7 +17,7 @@ We use [poetry](https://github.com/python-poetry/poetry) to manage our dependenc
 To install them you would need to run the following command:
 
 ```bash
-poetry install
+poetry install --without docs
 ```
 
 ## Step 3
