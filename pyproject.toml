@@ -9,6 +9,9 @@ description = "Linting dotenv files like a charm!"
 authors = [
   "sobolevn <mail@sobolevn.me>"
 ]
+maintainers = [
+  "Khabib Shakhbanov <kh73bb@yahoo.com>"
+]
 license = "MIT"
 
 readme = "README.md"
